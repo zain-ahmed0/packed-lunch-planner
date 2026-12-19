@@ -1,0 +1,10 @@
+import 'https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-webc/components/card.js';
+import 'https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-webc/components/button.js';
+import 'https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-webc/components/icon-button.js'
+import 'https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-webc/components/data-table.js';
+import 'https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-webc/components/text-input.js';
+import 'https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-webc/components/divider.js';
+import 'https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-webc/components/modal.js';
+import 'https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-webc/components/form-label.js';
+import 'https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-icons-webc/dist/IconPlusLarge.js';
+import 'https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-icons-webc/dist/IconMinusLarge.js';

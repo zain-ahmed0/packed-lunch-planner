@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>St Stephen's Primary School</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://www.st-stephens-primary.org.uk/favicon.ico"
+    />
+    <link
+      rel="preload"
+      href="https://pie-design-system-cdn.production.jet-external.com/fonts/JETSansDigital-VF-opt.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-css/dist/index.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-css/dist/helpers/typography.css"
+    />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "https://cdn.jsdelivr.net/npm/lit/+esm",
+          "lit/": "https://cdn.jsdelivr.net/npm/lit/",
+          "lit-html": "https://cdn.jsdelivr.net/npm/lit-html/+esm",
+          "lit-element": "https://cdn.jsdelivr.net/npm/lit-element/+esm",
+          "@lit/reactive-element": "https://cdn.jsdelivr.net/npm/@lit/reactive-element/+esm",
+          "@lit/reactive-element/": "https://cdn.jsdelivr.net/npm/@lit/reactive-element/",
+          "@justeattakeaway/pie-webc-core": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-webc-core/+esm",
+          "@justeattakeaway/pie-icons-webc": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-icons-webc/+esm",
+          "@justeattakeaway/pie-webc": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-webc/+esm",
+          "@justeattakeaway/pie-card": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-card/+esm",
+          "@justeattakeaway/pie-button": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-button/+esm",
+          "@justeattakeaway/pie-icon-button": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-icon-button/+esm",
+          "@justeattakeaway/pie-data-table": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-data-table/+esm",
+          "@justeattakeaway/pie-text-input": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-text-input/+esm",
+          "@justeattakeaway/pie-divider": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-divider/+esm",
+          "@justeattakeaway/pie-modal": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-modal/+esm",
+          "@justeattakeaway/pie-form-label": "https://cdn.jsdelivr.net/npm/@justeattakeaway/pie-form-label/+esm"
+        }
+      }
+    </script>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <img class="hero" src="./assets/hero1.jpg" alt="St Stephen's Primary School" />
+      <h1 class="u-font-heading-xxl-italic">St Stephen's Primary School</h1>
+    </header>
+    <section class="menu">
+      <h2 class="u-font-heading-l">Menu</h2>
+      <pie-card data-name="Cheese Sandwich" variant="outline">
+        <div class="menu-card-inner">
+          <div class="menu-card-text">
+            <h3 class="u-font-heading-s">Cheese Sandwich</h3>
+            <p>A lovely cheese sandwich</p>
+          </div>
+          <div class="menu-card-image">
+            <img src="./assets/cheese-sandwich.jpg" alt="Cheese Sandwich" />
+
+            <pie-icon-button
+              class="menu-card-button-add"
+              aria-label="Add Cheese Sandwich to basket"
+              size="xsmall"
+              variant="secondary"
+              onclick="
+                showAddStudentModal(
+                  this.closest('pie-card').dataset.name,
+                  'add',
+                )
+              "
+            >
+              <icon-plus-large fill="var(--dt-color-orange)"></icon-plus-large>
+            </pie-icon-button>
+
+            <pie-icon-button
+              class="menu-card-button-remove"
+              aria-label="Remove Cheese Sandwich from basket"
+              size="xsmall"
+              variant="secondary"
+              onclick="
+                showRemoveStudentModal(
+                  this.closest('pie-card').dataset.name,
+                  'remove',
+                )
+              "
+            >
+              <icon-minus-large
+                fill="var(--dt-color-orange)"
+              ></icon-minus-large>
+            </pie-icon-button>
+          </div>
+        </div>
+      </pie-card>
+
+      <pie-card data-name="Egg Sandwich" variant="outline">
+        <div class="menu-card-inner">
+          <div class="menu-card-text">
+            <h3 class="u-font-heading-s">Egg Sandwich</h3>
+
+            <p>A lovely egg sandwich</p>
+          </div>
+          <div class="menu-card-image">
+            <img src="./assets/egg-sandwich.jpg" alt="Egg Sandwich" />
+
+            <pie-icon-button
+              class="menu-card-button-add"
+              aria-label="Add Egg Sandwich to basket"
+              size="xsmall"
+              variant="secondary"
+              onclick="
+                showAddStudentModal(
+                  this.closest('pie-card').dataset.name,
+                  'add',
+                )
+              "
+            >
+              <icon-plus-large fill="var(--dt-color-orange)"></icon-plus-large>
+            </pie-icon-button>
+
+            <pie-icon-button
+              class="menu-card-button-remove"
+              aria-label="Remove Egg Sandwich from basket"
+              size="xsmall"
+              variant="secondary"
+              onclick="
+                showRemoveStudentModal(
+                  this.closest('pie-card').dataset.name,
+                  'remove',
+                )
+              "
+            >
+              <icon-minus-large
+                fill="var(--dt-color-orange)"
+              ></icon-minus-large>
+            </pie-icon-button>
+          </div>
+        </div>
+      </pie-card>
+
+      <pie-card data-name="Tuna Sandwich" variant="outline">
+        <div class="menu-card-inner">
+          <div class="menu-card-text">
+            <h3 class="u-font-heading-s">Tuna Sandwich</h3>
+
+            <p>A lovely tuna sandwich</p>
+          </div>
+          <div class="menu-card-image">
+            <img src="./assets/tuna-sandwich.jpg" alt="Tuna Sandwich" />
+
+            <pie-icon-button
+              class="menu-card-button-add"
+              aria-label="Add Tuna Sandwich to basket"
+              size="xsmall"
+              variant="secondary"
+              onclick="
+                showAddStudentModal(
+                  this.closest('pie-card').dataset.name,
+                  'add',
+                )
+              "
+            >
+              <icon-plus-large fill="var(--dt-color-orange)"></icon-plus-large>
+            </pie-icon-button>
+
+            <pie-icon-button
+              class="menu-card-button-remove"
+              aria-label="Remove Tuna Sandwich from basket"
+              size="xsmall"
+              variant="secondary"
+              onclick="
+                showRemoveStudentModal(
+                  this.closest('pie-card').dataset.name,
+                  'remove',
+                )
+              "
+            >
+              <icon-minus-large
+                fill="var(--dt-color-orange)"
+              ></icon-minus-large>
+            </pie-icon-button>
+          </div>
+        </div>
+      </pie-card>
+    </section>
+    <section>
+      <h2 class="u-font-heading-l">Checkout</h2>
+      <pie-data-table></pie-data-table>
+      <pie-form-label for="class-name-input">Class Name</pie-form-label>
+      <pie-text-input
+        id="class-name-input"
+        minlength="3"
+        maxlength="3"
+        name="class-name-input"
+        placeholder="e.g 6SA"
+        required="true"
+      ></pie-text-input>
+    </section>
+    <section>
+      <pie-button
+        class="download-button"
+        id="download-table-data"
+        size="medium"
+        type="submit"
+        variant="primary"
+      >
+        Download
+      </pie-button>
+    </section>
+    <section>
+      <pie-divider orientation="horizontal"></pie-divider>
+    </section>
+
+    <pie-modal heading="Add Student Name" isDismissible="true">
+      <pie-form-label for="student-name-input">Student Name</pie-form-label>
+      <pie-text-input
+        id="student-name-input"
+        minlength="2"
+        maxlength="20"
+        name="student-name-input"
+        placeholder="Zain Ahmed"
+        required="true"
+      ></pie-text-input>
+
+      <div class="submit-modal-button">
+        <pie-button variant="primary" onclick="handleModalSubmit()">
+          Submit
+        </pie-button>
+      </div>
+    </pie-modal>
+
+    <script src="./app.js"></script>
+    <script type="module" src="./components.js"></script>
+  </body>
+</html>
